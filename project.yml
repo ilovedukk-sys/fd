@@ -1,0 +1,60 @@
+name: LGRemote
+options:
+  bundleIdPrefix: com.lgremote
+  deploymentTarget:
+    iOS: "12.0"
+  createIntermediateGroups: true
+packages:
+  Starscream:
+    url: https://github.com/daltoniam/Starscream
+    minVersion: 3.1.0
+    maxVersion: 3.99.0
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: 1.0.0
+    CURRENT_PROJECT_VERSION: 1
+    IPHONEOS_DEPLOYMENT_TARGET: "12.0"
+targets:
+  LGRemote:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+    dependencies:
+      - package: Starscream
+    info:
+      path: LGRemote/Info.plist
+      properties:
+        CFBundleDisplayName: LG Пульт
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchStoryboardName: LaunchScreen
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.lgremote.app
+        TARGETED_DEVICE_FAMILY: "1"
+  LGRemoteTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: LGRemote
+schemes:
+  LGRemote:
+    build:
+      targets:
+        LGRemote: all
+        LGRemoteTests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - LGRemoteTests
